@@ -1,4 +1,4 @@
-### ServicesAllowedList usage
+## ServicesAllowedList usage
 
 [Bluetooth Policy CSP - Windows Client Management | Microsoft Learn](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-bluetooth#servicesallowedlist-usage-guide)
 
@@ -54,7 +54,7 @@ PnP Information | 0x1200
 </body>
 </html>
 
-### PowerShell Script
+## PowerShell Script
  
 _**Note:** For all device settings, the WMI Bridge client must be executed under local system user._
  
@@ -73,7 +73,7 @@ class MDM_Policy_Config01_Bluetooth02
 };
 ```
 
-**Example 1: allowing Audio Headsets (Voice)**
+### Example 1: allowing Audio Headsets (Voice)
 ```
 $namespaceName = 'Root\CIMv2\MDM\DMMap';
 $className = 'MDM_Policy_Config01_Bluetooth02';
@@ -82,7 +82,7 @@ $className = 'MDM_Policy_Config01_Bluetooth02';
 New-CimInstance -Namespace $namespaceName -ClassName $className -Property @{ParentID="./Vendor/MSFT/Policy/Config";InstanceID="Bluetooth";AllowDiscoverableMode=1;AllowAdvertising=1;ServicesAllowedList="{0000111E-0000-1000-8000-00805F9B34FB};{00001203-0000-1000-8000-00805F9B34FB};{00001108-0000-1000-8000-00805F9B34FB};{00001200-0000-1000-8000-00805F9B34FB}";AllowPrepairing=1}
 ```
 
-**Example 2:  allowing Classic Keyboards and Mice**
+### Example 2:  allowing Classic Keyboards and Mice
 ```
 $namespaceName = 'Root\CIMv2\MDM\DMMap';
 $className = 'MDM_Policy_Config01_Bluetooth02';
@@ -91,7 +91,7 @@ $className = 'MDM_Policy_Config01_Bluetooth02';
 New-CimInstance -Namespace $namespaceName -ClassName $className -Property @{ParentID="./Vendor/MSFT/Policy/Config";InstanceID="Bluetooth";AllowDiscoverableMode=1;AllowAdvertising=1;ServicesAllowedList="{00001124-0000-1000-8000-00805F9B34FB};{00001200-0000-1000-8000-00805F9B34FB}";AllowPrepairing=1}
 ```
  
-**Example 3. Modify existing instance (add Classic Keyboards and Mice to already allowed Audio Headsets)**
+### Example 3. Modify existing instance (add Classic Keyboards and Mice to already allowed Audio Headsets)
 ```
 $namespaceName = 'Root\CIMv2\MDM\DMMap';
 $className = 'MDM_Policy_Config01_Bluetooth02';
@@ -103,7 +103,7 @@ Set-CimInstance -CimInstance $obj
 
 _**Note:** For AllowDiscoverableMode, AllowAdvertising and AllowPrepairing meaning and possible values check the [MDM_Policy_Config01_Bluetooth02](https://docs.microsoft.com/en-us/windows/win32/dmwmibridgeprov/mdm-policy-config01-bluetooth02) class._
 
-**Removing policy and return to original settings**
+### Removing policy and return to original settings
 ```
 Get-CimInstance  -Namespace $namespaceName -Query 'Select * from MDM_Policy_Config01_Bluetooth02' | Remove-CimInstance
 ```
