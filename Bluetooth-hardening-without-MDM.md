@@ -101,21 +101,21 @@ $obj.ServicesAllowedList={0000111E-0000-1000-8000-00805F9B34FB};{00001203-0000-1
 Set-CimInstance -CimInstance $obj
 ```
 
-_**Note:** For AllowDiscoverableMode, AllowAdvertising and AllowPrepairing meaning and possible values, please check the [MDM_Policy_Config01_Bluetooth02](https://docs.microsoft.com/en-us/windows/win32/dmwmibridgeprov/mdm-policy-config01-bluetooth02) class._
+_**Note:** For AllowDiscoverableMode, AllowAdvertising and AllowPrepairing meaning and possible values check the [MDM_Policy_Config01_Bluetooth02](https://docs.microsoft.com/en-us/windows/win32/dmwmibridgeprov/mdm-policy-config01-bluetooth02) class._
 
 **Removing policy and return to original settings**
 ```
 Get-CimInstance  -Namespace $namespaceName -Query 'Select * from MDM_Policy_Config01_Bluetooth02' | Remove-CimInstance
 ```
 
-After disabling and re-enabling Bluetooth the devices will be blocked. You can see and event with **ID 7** in the event viewer (**Microsoft-Windows-Bluetooth-Policy/Operational**), keyboard for example:
+After disabling and re-enabling Bluetooth the devices will be blocked. You can find an event with **ID 7** in the event viewer (**Microsoft-Windows-Bluetooth-Policy/Operational**), keyboard for example:
 ```
 Bluetooth has blocked service {00001124-0000-1000-8000-00805f9b34fb} on remote device 0xC0335E031256 due to policy Bluetooth\ServicesAllowedList...
 ```
 
-For testing customer can also implement the required UUIDs from the Bluetooth Universally Unique Identifier list below to the registry:
+For testing you can also implement the required UUIDs from the Bluetooth Universally Unique Identifier list below to the registry.
  
-Apply the following registry and reboot the system.
+Apply the following registry and reboot the system:
 ```
 [HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\PolicyManager\current\device]
 [HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\PolicyManager\current\device\Bluetooth]
